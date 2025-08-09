@@ -1,0 +1,15 @@
+[package]
+name = "InterestRateModel"
+version = "1.0.0"
+authors = []
+
+[addresses]
+ramya_addr = "0xcadbd2f12f261b9951bade4bdcbb9e6148c1bdfe233010d6fd01077a75b6201d"
+[dev-addresses]
+
+[dependencies.AptosFramework]
+git = "https://github.com/aptos-labs/aptos-framework.git"
+rev = "mainnet"
+subdir = "aptos-framework"
+
+[dev-dependencies]
