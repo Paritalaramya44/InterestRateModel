@@ -1,25 +1,17 @@
 module ramya_addr::InterestRateModel {
-    
-    /// Constants for interest rate calculation
-    const BASE_RATE: u64 = 200; // 2% base rate (in basis points)
-    const SLOPE_1: u64 = 400;   // 4% slope for low utilization
-    const SLOPE_2: u64 = 6000;  // 60% slope for high utilization
-    const OPTIMAL_UTILIZATION: u64 = 8000; // 80% optimal utilization
-    const MAX_UTILIZATION: u64 = 10000; // 100% utilization
-    
-    /// Error codes
+    const BASE_RATE: u64 = 200; 
+    const SLOPE_1: u64 = 400;   
+    const SLOPE_2: u64 = 6000;  
+    const OPTIMAL_UTILIZATION: u64 = 8000; 
+    const MAX_UTILIZATION: u64 = 10000; 
     const E_INVALID_UTILIZATION: u64 = 1;
     const E_POOL_NOT_EXISTS: u64 = 2;
-    
-    /// Struct representing a lending pool with interest rate data
     struct LendingPool has store, key {
-        total_supplied: u64,    // Total tokens supplied to the pool
-        total_borrowed: u64,    // Total tokens borrowed from the pool
-        current_rate: u64,      // Current interest rate (in basis points)
-        utilization: u64,       // Current utilization rate (in basis points)
+        total_supplied: u64,    
+        total_borrowed: u64,    
+        current_rate: u64,      
+        utilization: u64,      
     }
-    
-    /// Function to initialize a new lending pool
     public fun initialize_pool(owner: &signer, initial_supply: u64) {
         let pool = LendingPool {
             total_supplied: initial_supply,
@@ -29,12 +21,8 @@ module ramya_addr::InterestRateModel {
         };
         move_to(owner, pool);
     }
-    
-    /// Function to calculate and update interest rate based on utilization
     public fun update_interest_rate(pool_owner: address) acquires LendingPool {
         let pool = borrow_global_mut<LendingPool>(pool_owner);
-        
-        // Calculate utilization rate (borrowed / supplied * 10000 for basis points)
         let utilization_rate = if (pool.total_supplied == 0) {
             0
         } else {
@@ -58,4 +46,5 @@ module ramya_addr::InterestRateModel {
         pool.utilization = utilization_rate;
         pool.current_rate = interest_rate;
     }
+
 }
